@@ -17,7 +17,7 @@ Each artifact on one line, with what it proves. Everything is produced by `scrip
 | `phase1-local/tests/` | JUnit XML and logs of every test layer, including the server-side dry run of the Argo workflows |
 | `phase1-local/screenshots/01-argo.png` | Argo UI: compaction and load workflows succeeded |
 | `phase1-local/screenshots/02-grafana.png` | Grafana: rows per minute rising during ingest, 100 K rows, offset lag back to 0, workflows by status |
-| `phase1-local/screenshots/03-ci.png` | GitHub Actions page for the repository |
+| `phase1-local/screenshots/03-ci.png` | GitHub Actions page for the repository (the list also shows the first run, which failed on a report-directory permission and was fixed in the next commit; the latest run is green) |
 
 ## Phase 2: Azure (AKS, Event Hubs, ADLS Gen2, PostgreSQL Flexible Server, ACR, Key Vault)
 
