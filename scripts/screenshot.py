@@ -1,4 +1,5 @@
 """Headless screenshots: screenshot.py <url> <out.png> [wait_ms] [width] [height]. Runs inside the Playwright image."""
+import os
 import sys
 
 from playwright.sync_api import sync_playwright
@@ -10,9 +11,15 @@ height = int(sys.argv[5]) if len(sys.argv) > 5 else 900
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    page = browser.new_page(viewport={"width": width, "height": height})
-    page.goto(url, wait_until="networkidle", timeout=60000)
+    page = browser.new_page(locale="en-US", timezone_id="UTC", viewport={"width": width, "height": height})
+    page.on("requestfailed", lambda r: print("requestfailed", r.url, r.failure))
+    page.on("console", lambda m: m.type == "error" and print("console", m.text[:200]))
+    page.on("pageerror", lambda e: print("pageerror", str(e)[:300]))
+    page.on("response", lambda r: r.status >= 400 and print("http", r.status, r.url[:120]))
+    page.goto(url, wait_until=os.environ.get("WAIT_UNTIL", "networkidle"), timeout=60000)
     page.wait_for_timeout(wait_ms)
+    page.keyboard.press("Escape")  # closes first-visit dialogs
+    page.wait_for_timeout(1000)
     page.screenshot(path=out, full_page=False)
     browser.close()
 print("saved", out)

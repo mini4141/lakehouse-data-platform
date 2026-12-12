@@ -141,7 +141,7 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum(argo_workflows_count{status=\"Succeeded\"})"
+     "expr": "sum(argo_workflows_gauge{phase=\"Succeeded\"})"
     }
    ]
   },
@@ -268,8 +268,8 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "argo_workflows_count",
-     "legendFormat": "{{status}}"
+     "expr": "argo_workflows_gauge",
+     "legendFormat": "{{phase}}"
     }
    ]
   }
