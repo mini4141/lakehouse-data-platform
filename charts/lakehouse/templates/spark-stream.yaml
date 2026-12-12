@@ -18,6 +18,7 @@ spec:
     spark.driver.extraJavaOptions: "-Divy.home=/tmp/ivy"
   driver:
     cores: 1
+    coreRequest: {{ .Values.stream.coreRequest | quote }}
     memory: {{ .Values.stream.driverMemory }}
     serviceAccount: spark
     labels: {app: stream-orders}
@@ -29,6 +30,7 @@ spec:
   executor:
     instances: {{ .Values.stream.executors }}
     cores: 1
+    coreRequest: {{ .Values.stream.coreRequest | quote }}
     memory: {{ .Values.stream.executorMemory }}
     labels: {app: stream-orders}
     envFrom:

@@ -18,3 +18,21 @@ Each artifact on one line, with what it proves. Everything is produced by `scrip
 | `phase1-local/screenshots/01-argo.png` | Argo UI: compaction and load workflows succeeded |
 | `phase1-local/screenshots/02-grafana.png` | Grafana: rows per minute rising during ingest, 100 K rows, offset lag back to 0, workflows by status |
 | `phase1-local/screenshots/03-ci.png` | GitHub Actions page for the repository (the first run failed on a report-directory permission and was fixed in the next commit) |
+
+## Phase 2: Azure (AKS, Event Hubs, ADLS Gen2, PostgreSQL Flexible Server, ACR, Key Vault)
+
+| File | Proves |
+|---|---|
+| `phase2-cloud/logs/cloud-stream.txt` | The same demo on AKS: 100,000 events through Event Hubs into Iceberg on ADLS Gen2, compaction 63 files to 1, time travel (4,999 rows at the first snapshot, 100,000 now), load workflow filling `daily_revenue` |
+| `phase2-cloud/logs/spark-stream.txt` | Streaming driver micro-batch log on AKS |
+| `phase2-cloud/tests/trino-timetravel.txt` | The Trino time travel test against the cloud tables |
+| `phase2-cloud/resources.txt` | Deployed resources, nodes, pods and the ADLS data file after compaction (subscription id omitted) |
+| `phase2-cloud/screenshots/01-cloud-argo.png` | Argo UI on AKS: both workflows succeeded |
+| `phase2-cloud/screenshots/02-cloud-grafana.png` | Grafana on AKS: 100 K rows ingested, offset lag back to 0 |
+| `phase2-cloud/logs/acr-build.txt` | `az acr build` was not available, so the image was pushed from the local build |
+
+## Phase 3: destroy
+
+| File | Proves |
+|---|---|
+| `phase3-destroy/verify-destroyed.txt` | Resource group gone, no AKS, Event Hubs, storage, PostgreSQL, ACR or Key Vault left (also none soft-deleted) |

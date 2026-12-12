@@ -1,0 +1,56 @@
+Resource group rg-lakehouse-data-platform (resource ids and subscription omitted)
+Name                                                          Location
+------------------------------------------------------------  -------------
+lakehouse.private.postgres.database.azure.com                 global
+lakehousefxwxt                                                southeastasia
+ehns-lakehouse-fxwxt                                          southeastasia
+lhfxwxt                                                       southeastasia
+kv-lh-fxwxt                                                   southeastasia
+vnet-lakehouse                                                southeastasia
+aks-lakehouse                                                 southeastasia
+lakehouse.private.postgres.database.azure.com/lakehouse-vnet  global
+pg-lakehouse-fxwxt                                            southeastasia
+
+AKS nodes:
+NAME STATUS VERSION INTERNAL-IP
+aks-system-50143817-vmss000000 Ready v1.36.6 10.20.0.5
+aks-system-50143817-vmss000001 Ready v1.36.6 10.20.0.4
+
+Pods:
+argo argo-argo-workflows-server-78898dbbbd-mk6cf Running
+argo argo-argo-workflows-workflow-controller-7c956c898f-w87n2 Running
+kube-system azure-cns-mcz7x Running
+kube-system azure-cns-qmvk8 Running
+kube-system azure-ip-masq-agent-sxfgd Running
+kube-system azure-ip-masq-agent-z44t5 Running
+kube-system cloud-node-manager-2sgpz Running
+kube-system cloud-node-manager-hrfpw Running
+kube-system coredns-5bf45f87d-6mq9p Running
+kube-system coredns-5bf45f87d-jwv59 Running
+kube-system coredns-autoscaler-7467554f77-h8kr8 Running
+kube-system csi-azuredisk-node-58tw7 Running
+kube-system csi-azuredisk-node-hxzjw Running
+kube-system csi-azurefile-node-5ffss Running
+kube-system csi-azurefile-node-sxjhn Running
+kube-system konnectivity-agent-5cb549b86b-bt895 Running
+kube-system konnectivity-agent-5cb549b86b-qnmr8 Running
+kube-system konnectivity-agent-autoscaler-55f64d9857-wglcp Running
+kube-system kube-proxy-h7tk5 Running
+kube-system kube-proxy-zpd25 Running
+kube-system metrics-server-7d67f44c85-4fxv7 Running
+kube-system metrics-server-7d67f44c85-hznr8 Running
+lakehouse compact-tmd24 Completed
+lakehouse create-tables-hfbd7 Completed
+lakehouse flyway-vrv46 Completed
+lakehouse grafana-bdcc9c989-29tdf Running
+lakehouse load-report-vbhm6-refresh-244537646 Completed
+lakehouse load-report-vbhm6-stage-3543625674 Completed
+lakehouse prometheus-749d845bfd-6rxqz Running
+lakehouse stream-orders-driver Completed
+spark-operator spark-operator-controller-5d7c64bcb6-7wnr8 Running
+spark-operator spark-operator-webhook-6778c5874f-cqgst Running
+trino trino-coordinator-5665b57f7b-8kqgn Running
+
+ADLS Gen2 warehouse files:
+"file_path","file_size_in_bytes"
+"abfss://warehouse@<account>.dfs.core.windows.net/shop/orders/data/00000-7-9232d9d0-ab6c-474d-a442-93cc88b72be2-0-00001.parquet","1056370"

@@ -10,7 +10,7 @@
 - [x] Kafka streaming ingest (`scripts/produce.sh`) -> proof `logs/kafka-lag.txt`
 - [x] Kubernetes and Helm (`charts/`) -> proof `logs/helm-lint.txt`
 - [x] Argo Workflows and GitOps style delivery (`charts/lakehouse/templates/workflows.yaml`) -> proof `screenshots/01-argo.png`
-- [ ] Terraform on the cloud (`infra/`) -> proof `phase2-cloud/resources.txt`
+- [x] Terraform on the cloud (`infra/`) -> proof `phase2-cloud/resources.txt`
 - [x] PostgreSQL schema migrations with Flyway (`db/migrations`) -> proof `logs/flyway.txt`
 - [x] PL/pgSQL procedures and SQL tests (`db/migrations/V2__refresh_daily_revenue.sql`, `db/tests/`) -> proof `logs/pgsql-test.txt`
 - [x] Object storage (ADLS Gen2, MinIO) (`infra/storage.tf`) -> proof `logs/storage-list.txt`
@@ -24,14 +24,14 @@
 - [x] `scripts/test-all.sh` green, CI green on main, proof index complete
 
 ## Phase 2: cloud (SPECS section 10)
-- [ ] `scripts/deploy.sh` ran: Terraform, images, Helm, Flyway, tables, events, compaction, load, Trino queries
-- [ ] `screenshots/01-cloud-argo.png`, `02-cloud-grafana.png`
-- [ ] `logs/cloud-stream.txt`, `resources.txt`
+- [x] `scripts/deploy.sh` ran: Terraform, images, Helm, Flyway, tables, events, compaction, load, Trino queries
+- [x] `screenshots/01-cloud-argo.png`, `02-cloud-grafana.png`
+- [x] `logs/cloud-stream.txt`, `resources.txt`
 
 ## Phase 3: destroy (SPECS section 11)
-- [ ] `scripts/destroy.sh` ran
-- [ ] `scripts/verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/`
+- [x] `scripts/destroy.sh` ran
+- [x] `scripts/verify-destroyed.sh` exit 0, output in `proof/phase3-destroy/`
 
 ## Phase 4: write-up
-- [ ] `docs/PORTFOLIO.md`, `README.md`, everything pushed
+- [x] `docs/PORTFOLIO.md`, `README.md`, everything pushed
 - [ ] Disk check passed (OPS-LOG)

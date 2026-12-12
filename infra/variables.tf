@@ -21,5 +21,5 @@ variable "aks_node_count" {
 
 variable "pg_sku" {
   type    = string
-  default = "B_Standard_B1ms"
+  default = "GP_Standard_D2s_v3"
 }

@@ -11,7 +11,7 @@ mkdir -p .local proof/phase2-cloud/logs
 az account show >/dev/null || { echo "az login needed"; exit 1; }
 SUB="$(az account show --query id -o tsv)"
 export TF_VAR_subscription_id="$SUB"
-date -u +%Y-%m-%dT%H:%M:%SZ > .local/cloud-start.txt
+[ -f .local/cloud-start.txt ] || date -u +%Y-%m-%dT%H:%M:%SZ > .local/cloud-start.txt
 log "cloud window starts $(cat .local/cloud-start.txt)"
 
 log "terraform apply"

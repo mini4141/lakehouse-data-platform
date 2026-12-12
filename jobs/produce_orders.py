@@ -29,7 +29,7 @@ def make_event(order_id, now, rng):
 
 
 def producer_config():
-    conf = {"bootstrap.servers": env("KAFKA_BOOTSTRAP"), "linger.ms": 50, "compression.type": "lz4"}
+    conf = {"bootstrap.servers": env("KAFKA_BOOTSTRAP"), "linger.ms": 50, "compression.type": "none"}
     if env("KAFKA_SECURITY", "PLAINTEXT") == "SASL_SSL":
         conf.update({
             "security.protocol": "SASL_SSL",

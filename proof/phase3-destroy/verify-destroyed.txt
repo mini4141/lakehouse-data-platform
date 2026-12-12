@@ -1,0 +1,11 @@
+verify-destroyed 2026-12-12T08:35:12Z
+resource group rg-lakehouse-data-platform exists: false
+Microsoft.ContainerService/managedClusters: none
+Microsoft.EventHub/namespaces: none
+Microsoft.Storage/storageAccounts: none
+Microsoft.DBforPostgreSQL/flexibleServers: none
+Microsoft.ContainerRegistry/registries: none
+Microsoft.KeyVault/vaults: none
+soft-deleted key vaults: none
+resources tagged Project=lakehouse-data-platform: 0
+RESULT: nothing billable left

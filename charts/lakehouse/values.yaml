@@ -11,6 +11,7 @@ stream:
   maxOffsetsPerTrigger: "5000"
   idleExitSeconds: "45"
   executors: 1
+  coreRequest: 250m   # CPU the scheduler reserves; small nodes are mostly taken by cluster add-ons
   executorMemory: 1g
   driverMemory: 1g
 

@@ -1,0 +1,2 @@
+current=100000 first_snapshot=4264182880757298215 rows_at_first_snapshot=4999
+ok - time travel returns the earlier, smaller table

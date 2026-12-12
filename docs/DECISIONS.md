@@ -16,3 +16,6 @@ One line each: date, decision, reason.
 - 2026-12-12 Local compose services join the existing `kind` Docker network, so pods in the kind cluster reach `kafka`, `minio` and `postgres` by name.
 - 2026-12-12 Grafana dashboard and Prometheus config live in `charts/lakehouse/files/` (Helm can only read files inside the chart); there is no separate `observability/` folder.
 - 2026-12-12 Argo "dry run": `kubectl --dry-run=server` against the installed CRDs for the templates and a Workflow that references one, plus `argo lint --offline` in CI.
+- 2026-12-12 PostgreSQL Flexible Server `GP_Standard_D2s_v3`: the Burstable B1ms SKU the guardrails name is listed but fails with SkuNotAvailable in southeastasia for this subscription (seen in the first apply).
+- 2026-12-12 Producer sends uncompressed: the Event Hubs Kafka endpoint rejects lz4 and gzip batches here (UNSUPPORTED_FOR_MESSAGE_FORMAT). 100,000 small events are about 20 MB.
+- 2026-12-12 Spark pods reserve 250m CPU (still 1 task slot each): AKS add-ons already hold about half of each 2 vCPU node, so a 1 CPU driver could not be scheduled.

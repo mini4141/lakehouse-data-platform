@@ -1,0 +1,122 @@
+
+=== 1. tables ===
+job.batch/create-tables created
+job.batch/create-tables condition met
+{"ts": "2026-12-12T08:11:33Z", "event": "tables_ready", "tables": ["order_items", "orders"]}
+
+=== 2. start Spark structured streaming on Kubernetes (SparkApplication) ===
+sparkapplication.sparkoperator.k8s.io/stream-orders created
+
+=== 3. publish 100000 order events to Kafka ===
+{"ts": "2026-12-12T08:11:51Z", "event": "produced", "topic": "orders", "requested": 100000, "failed": 0, "seconds": 12.3}
+
+=== 4. wait for the stream to drain the topic ===
+{"ts": "2026-12-12T08:20:15Z", "event": "batch_written", "batch_id": 0, "rows": 4999}
+{"ts": "2026-12-12T08:20:17Z", "event": "batch_written", "batch_id": 1, "rows": 4999}
+{"ts": "2026-12-12T08:20:22Z", "event": "batch_written", "batch_id": 2, "rows": 4999}
+{"ts": "2026-12-12T08:20:27Z", "event": "batch_written", "batch_id": 3, "rows": 4999}
+{"ts": "2026-12-12T08:20:31Z", "event": "batch_written", "batch_id": 4, "rows": 4999}
+{"ts": "2026-12-12T08:20:36Z", "event": "batch_written", "batch_id": 5, "rows": 4999}
+{"ts": "2026-12-12T08:20:41Z", "event": "batch_written", "batch_id": 6, "rows": 4998}
+{"ts": "2026-12-12T08:20:46Z", "event": "batch_written", "batch_id": 7, "rows": 4999}
+{"ts": "2026-12-12T08:20:51Z", "event": "batch_written", "batch_id": 8, "rows": 4998}
+{"ts": "2026-12-12T08:20:56Z", "event": "batch_written", "batch_id": 9, "rows": 4999}
+{"ts": "2026-12-12T08:21:01Z", "event": "batch_written", "batch_id": 10, "rows": 4998}
+{"ts": "2026-12-12T08:21:06Z", "event": "batch_written", "batch_id": 11, "rows": 4999}
+{"ts": "2026-12-12T08:21:11Z", "event": "batch_written", "batch_id": 12, "rows": 4998}
+{"ts": "2026-12-12T08:21:16Z", "event": "batch_written", "batch_id": 13, "rows": 4999}
+{"ts": "2026-12-12T08:21:21Z", "event": "batch_written", "batch_id": 14, "rows": 4998}
+{"ts": "2026-12-12T08:21:26Z", "event": "batch_written", "batch_id": 15, "rows": 4999}
+{"ts": "2026-12-12T08:21:31Z", "event": "batch_written", "batch_id": 16, "rows": 4998}
+{"ts": "2026-12-12T08:21:36Z", "event": "batch_written", "batch_id": 17, "rows": 4999}
+{"ts": "2026-12-12T08:21:41Z", "event": "batch_written", "batch_id": 18, "rows": 4998}
+{"ts": "2026-12-12T08:21:47Z", "event": "batch_written", "batch_id": 19, "rows": 4999}
+{"ts": "2026-12-12T08:21:50Z", "event": "batch_written", "batch_id": 20, "rows": 27}
+{"ts": "2026-12-12T08:22:39Z", "event": "stream_finished", "orders_rows": 100000}
+
+=== 5. Trino: count and snapshots before compaction ===
+"orders","distinct_orders"
+"100000","100000"
+"snapshot_id","committed_at","operation","total_records","data_files"
+"4264182880757298215","2026-12-12 08:20:14.666 UTC","append","4999","3"
+"4424163421379982691","2026-12-12 08:20:17.232 UTC","append","9998","6"
+"4835682738873981325","2026-12-12 08:20:21.298 UTC","append","14997","9"
+"966916023144174213","2026-12-12 08:20:25.915 UTC","append","19996","12"
+"2905903747831163584","2026-12-12 08:20:31.045 UTC","append","24995","15"
+"7303401930760893755","2026-12-12 08:20:35.804 UTC","append","29994","18"
+"6669254403278875047","2026-12-12 08:20:40.810 UTC","append","34992","21"
+"1312880181938850883","2026-12-12 08:20:45.756 UTC","append","39991","24"
+"8800673583782115180","2026-12-12 08:20:50.717 UTC","append","44989","27"
+"926153583259718788","2026-12-12 08:20:55.656 UTC","append","49988","30"
+"8944292914036495144","2026-12-12 08:21:00.651 UTC","append","54986","33"
+"5473455200666027111","2026-12-12 08:21:05.690 UTC","append","59985","36"
+"5770941726867226398","2026-12-12 08:21:10.672 UTC","append","64983","39"
+"6173859400092277181","2026-12-12 08:21:15.743 UTC","append","69982","42"
+"6842758353046531017","2026-12-12 08:21:20.648 UTC","append","74980","45"
+"2032107498073463072","2026-12-12 08:21:25.648 UTC","append","79979","48"
+"3623583569896831243","2026-12-12 08:21:30.597 UTC","append","84977","51"
+"6611577369305617791","2026-12-12 08:21:35.633 UTC","append","89976","54"
+"5596611248368304737","2026-12-12 08:21:40.622 UTC","append","94974","57"
+"4593449001985962419","2026-12-12 08:21:46.920 UTC","append","99973","60"
+"3596343600172867467","2026-12-12 08:21:50.476 UTC","append","100000","63"
+"data_files"
+"63"
+
+=== 6. Argo workflow: compaction ===
+workflow compact-tmd24 Succeeded
+{"ts": "2026-12-12T08:23:43Z", "event": "compacted", "table": "orders", "before": {"files": 63, "bytes": 1183711}, "after": {"files": 1, "bytes": 1056370}}
+{"ts": "2026-12-12T08:23:51Z", "event": "compacted", "table": "order_items", "before": {"files": 63, "bytes": 1098486}, "after": {"files": 1, "bytes": 1048493}}
+
+=== 7. Trino: files after compaction and time travel ===
+"data_files"
+"1"
+"snapshot_id","committed_at","operation","total_records","data_files"
+"4264182880757298215","2026-12-12 08:20:14.666 UTC","append","4999","3"
+"4424163421379982691","2026-12-12 08:20:17.232 UTC","append","9998","6"
+"4835682738873981325","2026-12-12 08:20:21.298 UTC","append","14997","9"
+"966916023144174213","2026-12-12 08:20:25.915 UTC","append","19996","12"
+"2905903747831163584","2026-12-12 08:20:31.045 UTC","append","24995","15"
+"7303401930760893755","2026-12-12 08:20:35.804 UTC","append","29994","18"
+"6669254403278875047","2026-12-12 08:20:40.810 UTC","append","34992","21"
+"1312880181938850883","2026-12-12 08:20:45.756 UTC","append","39991","24"
+"8800673583782115180","2026-12-12 08:20:50.717 UTC","append","44989","27"
+"926153583259718788","2026-12-12 08:20:55.656 UTC","append","49988","30"
+"8944292914036495144","2026-12-12 08:21:00.651 UTC","append","54986","33"
+"5473455200666027111","2026-12-12 08:21:05.690 UTC","append","59985","36"
+"5770941726867226398","2026-12-12 08:21:10.672 UTC","append","64983","39"
+"6173859400092277181","2026-12-12 08:21:15.743 UTC","append","69982","42"
+"6842758353046531017","2026-12-12 08:21:20.648 UTC","append","74980","45"
+"2032107498073463072","2026-12-12 08:21:25.648 UTC","append","79979","48"
+"3623583569896831243","2026-12-12 08:21:30.597 UTC","append","84977","51"
+"6611577369305617791","2026-12-12 08:21:35.633 UTC","append","89976","54"
+"5596611248368304737","2026-12-12 08:21:40.622 UTC","append","94974","57"
+"4593449001985962419","2026-12-12 08:21:46.920 UTC","append","99973","60"
+"3596343600172867467","2026-12-12 08:21:50.476 UTC","append","100000","63"
+"5520128659132701470","2026-12-12 08:23:37.296 UTC","replace","100000","1"
+-- earlier snapshot (4264182880757298215), first micro-batch only
+"rows_at_first_snapshot"
+"4999"
+-- snapshot before compaction (3596343600172867467)
+"rows_before_compaction"
+"100000"
+-- current
+"rows_now"
+"100000"
+
+=== 8. Argo workflow: load the reporting table ===
+workflow load-report-vbhm6 Succeeded
+------------+--------+------------
+ 2026-12-05 |   9428 | 2897818.83
+ 2026-12-06 |  14208 | 4368862.01
+ 2026-12-07 |  14216 | 4358583.27
+ 2026-12-08 |  14304 | 4351467.13
+ 2026-12-09 |  14346 | 4357056.33
+ 2026-12-10 |  14374 | 4391803.11
+ 2026-12-11 |  14280 | 4411928.84
+ 2026-12-12 |   4844 | 1500631.82
+(8 rows)
+
+Output: total#2, ts#3
+         
+Output: ts#3
+         

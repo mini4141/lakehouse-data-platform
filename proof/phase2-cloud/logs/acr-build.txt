@@ -1,0 +1,107 @@
+WARNING: Packing source code into tar to upload...
+WARNING: Excluding '.git' based on default ignore rules
+WARNING: Excluding '.gitignore' based on default ignore rules
+WARNING: Uploading archived source code from 'C:\Users\ThinkPad\AppData\Local\Temp\build_archive_a3488eb2251447e2b591cf43c606ce46.tar.gz'...
+WARNING: Sending context (39.938 KiB) to registry: lakehousefxwxt...
+WARNING: Queued a build with ID: cm1
+WARNING: Waiting for an agent...
+2026/12/12 08:00:05 Downloading source code...
+2026/12/12 08:00:06 Finished downloading source code
+2026/12/12 08:00:07 Using acb_vol_ddec0d32-0101-4ae4-b4cc-99abd24bb72b as the home volume
+2026/12/12 08:00:07 Setting up Docker configuration...
+2026/12/12 08:00:07 Successfully set up Docker configuration
+2026/12/12 08:00:07 Logging in to registry: lakehousefxwxt.azurecr.io
+2026/12/12 08:00:08 Successfully logged into lakehousefxwxt.azurecr.io
+2026/12/12 08:00:08 Executing step ID: build. Timeout(sec): 28800, Working directory: '', Network: ''
+2026/12/12 08:00:08 Scanning for dependencies...
+2026/12/12 08:00:08 Successfully scanned dependencies
+2026/12/12 08:00:08 Launching container with name: build
+Sending build context to Docker daemon  166.4kB
+Step 1/9 : FROM apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+3.5.3-scala2.12-java17-python3-ubuntu: Pulling from apache/spark
+7478e0ac0f23: Pulling fs layer
+fcbf49cabfbf: Pulling fs layer
+7ad3b5e04f2c: Pulling fs layer
+589e94d8e4be: Pulling fs layer
+21beeebd32c0: Pulling fs layer
+2a8ddf7bf678: Pulling fs layer
+e9db5e13c286: Pulling fs layer
+a829af5c1b1d: Pulling fs layer
+25ce16c67f5a: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+054df2c7c1d6: Pulling fs layer
+2a8ddf7bf678: Waiting
+e9db5e13c286: Waiting
+a829af5c1b1d: Waiting
+25ce16c67f5a: Waiting
+4f4fb700ef54: Waiting
+054df2c7c1d6: Waiting
+589e94d8e4be: Waiting
+21beeebd32c0: Waiting
+7478e0ac0f23: Verifying Checksum
+7478e0ac0f23: Download complete
+fcbf49cabfbf: Verifying Checksum
+fcbf49cabfbf: Download complete
+589e94d8e4be: Verifying Checksum
+589e94d8e4be: Download complete
+21beeebd32c0: Verifying Checksum
+21beeebd32c0: Download complete
+7ad3b5e04f2c: Download complete
+2a8ddf7bf678: Verifying Checksum
+2a8ddf7bf678: Download complete
+7478e0ac0f23: Pull complete
+e9db5e13c286: Verifying Checksum
+e9db5e13c286: Download complete
+25ce16c67f5a: Verifying Checksum
+25ce16c67f5a: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+fcbf49cabfbf: Pull complete
+054df2c7c1d6: Verifying Checksum
+054df2c7c1d6: Download complete
+a829af5c1b1d: Verifying Checksum
+a829af5c1b1d: Download complete
+7ad3b5e04f2c: Pull complete
+589e94d8e4be: Pull complete
+21beeebd32c0: Pull complete
+2a8ddf7bf678: Pull complete
+e9db5e13c286: Pull complete
+a829af5c1b1d: Pull complete
+25ce16c67f5a: Pull complete
+4f4fb700ef54: Pull complete
+054df2c7c1d6: Pull complete
+Digest: sha256:a1f2c9dcecb36c0f5c342be340b368883cfaa1d7ab23e6e222c8a93157b73a74
+Status: Downloaded newer image for apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
+ ---> 805bb5c1b8e8
+Step 2/9 : USER root
+ ---> Running in f5398518113d
+Removing intermediate container f5398518113d
+ ---> 4b46877a887d
+Step 3/9 : COPY docker/spark/fetch_jars.py docker/spark/requirements.txt /tmp/build/
+ ---> 3eeeef14b3fb
+Step 4/9 : RUN python3 /tmp/build/fetch_jars.py /opt/spark/jars  && pip3 install --no-cache-dir -r /tmp/build/requirements.txt  && rm -rf /tmp/build
+ ---> Running in b5045081d3f2
+fetch iceberg-spark-runtime-3.5_2.12-1.7.1.jar
+fetch iceberg-aws-bundle-1.7.1.jar
+fetch iceberg-azure-bundle-1.7.1.jar
+fetch spark-sql-kafka-0-10_2.12-3.5.3.jar
+fetch spark-token-provider-kafka-0-10_2.12-3.5.3.jar
+ERROR: The command failed with an unexpected error. Here is the traceback:
+ERROR: 'charmap' codec can't encode characters in position 211-250: character maps to <undefined>
+Traceback (most recent call last):
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\knack/cli.py", line 233, in invoke
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\azure/cli/core/commands/__init__.py", line 677, in execute
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\azure/cli/core/commands/__init__.py", line 820, in _run_jobs_serially
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\azure/cli/core/commands/__init__.py", line 789, in _run_job
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\azure/cli/core/commands/__init__.py", line 335, in __call__
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\azure/cli/core/commands/command_operation.py", line 120, in handler
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\azure/cli/command_modules/acr/build.py", line 146, in acr_build
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\azure/cli/command_modules/acr/_stream_utils.py", line 56, in stream_logs
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\azure/cli/command_modules/acr/_stream_utils.py", line 126, in _stream_logs
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\colorama/ansitowin32.py", line 47, in write
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\colorama/ansitowin32.py", line 177, in write
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\colorama/ansitowin32.py", line 202, in write_and_convert
+  File "D:\a\_work\1\s\build_scripts\windows\artifacts\cli\Lib\site-packages\colorama/ansitowin32.py", line 210, in write_plain_text
+  File "encodings\cp1252.py", line 19, in encode
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 211-250: character maps to <undefined>
+To check existing issues, please visit: https://github.com/Azure/azure-cli/issues
