@@ -30,7 +30,7 @@ trino_q 'SELECT count(*) AS data_files FROM iceberg.shop."orders$files"'
 
 step "6. Argo workflow: compaction"
 WF="$(run_workflow compact)"; echo "workflow $WF Succeeded"
-kubectl -n lakehouse logs -l "workflows.argoproj.io/workflow=$WF" -c main 2>/dev/null | grep -E '^\{"ts.*compacted' | cut -c1-300 || true
+kubectl -n lakehouse logs -l "workflows.argoproj.io/workflow=$WF" -c main --tail=-1 2>/dev/null | grep -E '^\{"ts.*compacted' | cut -c1-300 || true
 
 step "7. Trino: files after compaction and time travel"
 trino_q 'SELECT count(*) AS data_files FROM iceberg.shop."orders$files"'
@@ -46,4 +46,4 @@ trino_q "SELECT count(*) AS rows_now FROM iceberg.shop.orders"
 
 step "8. Argo workflow: load the reporting table"
 WF="$(run_workflow load-report)"; echo "workflow $WF Succeeded"
-kubectl -n lakehouse logs -l "workflows.argoproj.io/workflow=$WF" -c main --tail=40 2>/dev/null | grep -vE '^\{|INFO|WARN' | tail -15 || true
+kubectl -n lakehouse logs -l "workflows.argoproj.io/workflow=$WF" -c main --tail=-1 2>/dev/null | grep -vE '^\{|INFO|WARN' | tail -15 || true

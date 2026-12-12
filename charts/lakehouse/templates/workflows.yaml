@@ -57,7 +57,7 @@ kind: CronWorkflow
 metadata:
   name: nightly-compaction
 spec:
-  schedule: {{ .Values.nightly.schedule | quote }}
+  schedules: [{{ .Values.nightly.schedule | quote }}]
   suspend: {{ .Values.nightly.suspend }}
   concurrencyPolicy: Forbid
   workflowSpec:

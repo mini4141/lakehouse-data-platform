@@ -28,6 +28,8 @@ if ! kind get clusters 2>/dev/null | grep -qx "$CLUSTER"; then
   kind create cluster --name "$CLUSTER" --wait 120s
 fi
 kubectl config use-context "kind-$CLUSTER" >/dev/null
+# kind keeps an older image of the same tag on the node, so remove it first
+docker exec "$CLUSTER-control-plane" crictl rmi "docker.io/library/$IMAGE" >/dev/null 2>&1 || true
 kind load docker-image "$IMAGE" --name "$CLUSTER"
 
 helm repo add spark-operator https://kubeflow.github.io/spark-operator >/dev/null 2>&1 || true
@@ -36,11 +38,11 @@ helm repo update spark-operator argo >/dev/null
 
 kubectl create namespace lakehouse --dry-run=client -o yaml | kubectl apply -f -
 helm upgrade --install spark-operator spark-operator/spark-operator --version "$SPARK_OPERATOR_CHART" \
-  -n spark-operator --create-namespace -f charts/values/spark-operator.yaml --wait --timeout 5m
+  -n spark-operator --create-namespace -f charts/values/spark-operator.yaml --wait --timeout 10m
 helm upgrade --install argo argo/argo-workflows --version "$ARGO_CHART" \
-  -n argo --create-namespace -f charts/values/argo.yaml --wait --timeout 5m
+  -n argo --create-namespace -f charts/values/argo.yaml --wait --timeout 10m
 
 kubectl -n lakehouse create secret generic lakehouse-env --from-env-file=.env --dry-run=client -o yaml | kubectl apply -f -
-helm upgrade --install lakehouse charts/lakehouse -n lakehouse --wait --timeout 5m
+helm upgrade --install lakehouse charts/lakehouse -n lakehouse --wait --timeout 10m
 "$ROOT/scripts/seed.sh"
 log "local platform is up"

@@ -5,7 +5,7 @@ source "$(dirname "$0")/common.sh"
 
 SPARK_OPERATOR_CHART="${SPARK_OPERATOR_CHART:-2.6.1}"
 ARGO_CHART="${ARGO_CHART:-2.0.21}"
-TRINO_CHART="${TRINO_CHART:-1.41.0}"
+TRINO_CHART="${TRINO_CHART:-1.37.0}"
 mkdir -p .local proof/phase2-cloud/logs
 
 az account show >/dev/null || { echo "az login needed"; exit 1; }
