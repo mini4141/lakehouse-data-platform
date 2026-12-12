@@ -1,0 +1,36 @@
+{{- if .Values.stream.enabled }}
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: stream-orders
+spec:
+  type: Python
+  mode: cluster
+  sparkVersion: 3.5.3
+  image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+  imagePullPolicy: {{ .Values.image.pullPolicy }}
+  mainApplicationFile: local:///opt/jobs/stream_orders.py
+  restartPolicy:
+    type: Never
+  sparkConf:
+    spark.ui.prometheus.enabled: "true"
+    spark.sql.shuffle.partitions: "4"
+    spark.driver.extraJavaOptions: "-Divy.home=/tmp/ivy"
+  driver:
+    cores: 1
+    memory: {{ .Values.stream.driverMemory }}
+    serviceAccount: spark
+    labels: {app: stream-orders}
+    envFrom:
+      - secretRef: {name: {{ .Values.envSecret }}}
+    env:
+      - {name: MAX_OFFSETS_PER_TRIGGER, value: {{ .Values.stream.maxOffsetsPerTrigger | quote }}}
+      - {name: IDLE_EXIT_SECONDS, value: {{ .Values.stream.idleExitSeconds | quote }}}
+  executor:
+    instances: {{ .Values.stream.executors }}
+    cores: 1
+    memory: {{ .Values.stream.executorMemory }}
+    labels: {app: stream-orders}
+    envFrom:
+      - secretRef: {name: {{ .Values.envSecret }}}
+{{- end }}

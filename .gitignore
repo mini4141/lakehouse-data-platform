@@ -1,0 +1,14 @@
+.env
+.local/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+*.kubeconfig
+kubeconfig*

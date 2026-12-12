@@ -1,0 +1,8 @@
+# Argo Workflows: workflows run in the lakehouse namespace; the UI is a NodePort without login for the showcase.
+controller:
+  workflowNamespaces: [lakehouse]
+server:
+  authModes: [server]
+  secure: false
+  serviceType: NodePort
+  serviceNodePort: 30746

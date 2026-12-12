@@ -1,0 +1,18 @@
+# Trino on AKS: one coordinator that also schedules work, sized for a two-node showcase cluster.
+server:
+  workers: 0
+  config:
+    query:
+      maxMemory: "1GB"
+coordinator:
+  jvm:
+    maxHeapSize: "2G"
+  config:
+    memory:
+      heapHeadroomPerNode: "256MB"
+    query:
+      maxMemoryPerNode: "1GB"
+  resources:
+    requests: {memory: 2560Mi, cpu: 500m}
+additionalConfigProperties:
+  - node-scheduler.include-coordinator=true

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: lakehouse
+description: Spark streaming job, Argo workflow templates, Prometheus and Grafana for the lakehouse platform
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

@@ -1,0 +1,65 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: compact
+spec:
+  serviceAccountName: workflow
+  entrypoint: compact
+  templates:
+    - name: compact
+      container:
+        image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        command: [/opt/spark/bin/spark-submit]
+        args: ["--master", "local[2]", "--driver-memory", "1g", "--conf", "spark.ui.enabled=false",
+               "--conf", "spark.driver.extraJavaOptions=-Divy.home=/tmp/ivy", "/opt/jobs/compact.py"]
+        envFrom:
+          - secretRef: {name: {{ .Values.envSecret }}}
+        resources:
+          requests: {memory: 1536Mi, cpu: 500m}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: load-report
+spec:
+  serviceAccountName: workflow
+  entrypoint: load-report
+  templates:
+    - name: load-report
+      steps:
+        - - name: stage
+            template: stage
+        - - name: refresh
+            template: refresh
+    - name: stage
+      container:
+        image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        command: [/opt/spark/bin/spark-submit]
+        args: ["--master", "local[2]", "--driver-memory", "1g", "--conf", "spark.ui.enabled=false",
+               "--conf", "spark.driver.extraJavaOptions=-Divy.home=/tmp/ivy", "/opt/jobs/load_report.py"]
+        envFrom:
+          - secretRef: {name: {{ .Values.envSecret }}}
+        resources:
+          requests: {memory: 1536Mi, cpu: 500m}
+    - name: refresh
+      container:
+        image: postgres:16.6
+        command: [psql]
+        args: ["-v", "ON_ERROR_STOP=1", "-c", "CALL reporting.refresh_daily_revenue()",
+               "-c", "SELECT day, orders, revenue FROM reporting.daily_revenue ORDER BY day"]
+        envFrom:
+          - secretRef: {name: {{ .Values.envSecret }}}
+---
+apiVersion: argoproj.io/v1alpha1
+kind: CronWorkflow
+metadata:
+  name: nightly-compaction
+spec:
+  schedule: {{ .Values.nightly.schedule | quote }}
+  suspend: {{ .Values.nightly.suspend }}
+  concurrencyPolicy: Forbid
+  workflowSpec:
+    workflowTemplateRef:
+      name: compact

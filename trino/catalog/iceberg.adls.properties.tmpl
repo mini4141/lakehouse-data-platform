@@ -1,0 +1,11 @@
+connector.name=iceberg
+iceberg.catalog.type=jdbc
+iceberg.jdbc-catalog.catalog-name=lh
+iceberg.jdbc-catalog.driver-class=org.postgresql.Driver
+iceberg.jdbc-catalog.connection-url=${CATALOG_JDBC_URL}
+iceberg.jdbc-catalog.connection-user=${CATALOG_JDBC_USER}
+iceberg.jdbc-catalog.connection-password=${CATALOG_JDBC_PASSWORD}
+iceberg.jdbc-catalog.default-warehouse-dir=${WAREHOUSE}
+fs.native-azure.enabled=true
+azure.auth-type=ACCESS_KEY
+azure.access-key=${ADLS_KEY}

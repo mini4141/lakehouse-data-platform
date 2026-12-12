@@ -1,0 +1,89 @@
+# Local platform. Everything joins the external "kind" network so the kind cluster (Spark, Argo) reaches it by name.
+name: lakehouse
+
+services:
+  kafka:
+    image: apache/kafka:3.8.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_HEAP_OPTS: -Xmx512m -Xms512m
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  # A directory under /data is a bucket: create the warehouse bucket before MinIO starts.
+  minio-init:
+    image: busybox:1.37
+    command: ["sh", "-c", "mkdir -p /data/warehouse && chmod -R 777 /data"]
+    restart: "no"
+    volumes:
+      - minio-data:/data
+
+  minio:
+    # The upstream minio images were withdrawn from public registries; this is the Chainguard build of MinIO, pinned by digest.
+    image: chainguard/minio@sha256:1d62b9f15204c202bb495aab15a1ab9e07b436cb14a9b31fc2934efe36166bfe
+    command: ["server", "/data", "--console-address", ":9001"]
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
+    ports:
+      - "19001:9001"
+    volumes:
+      - minio-data:/data
+
+  postgres:
+    image: postgres:16.6
+    environment:
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+    volumes:
+      - ./compose/initdb.sql:/docker-entrypoint-initdb.d/10-databases.sql:ro
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  flyway:
+    image: flyway/flyway:11.1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    command: -url=jdbc:postgresql://postgres:5432/reporting -user=postgres -password=${PG_PASSWORD} -schemas=reporting -connectRetries=10 migrate
+    volumes:
+      - ./db/migrations:/flyway/sql:ro
+
+  trino:
+    image: trinodb/trino:470
+    depends_on: [postgres, minio]
+    ports:
+      - "18080:8080"
+    volumes:
+      - ./.local/trino-catalog:/etc/trino/catalog:ro
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx1g
+
+volumes:
+  minio-data:
+  pg-data:
+
+networks:
+  default:
+    name: kind
+    external: true

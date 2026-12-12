@@ -1,0 +1,25 @@
+image:
+  repository: lakehouse-spark
+  tag: dev
+  pullPolicy: IfNotPresent
+
+# Secret holding the job environment (see .env.example); created by scripts, never committed.
+envSecret: lakehouse-env
+
+stream:
+  enabled: false
+  maxOffsetsPerTrigger: "5000"
+  idleExitSeconds: "45"
+  executors: 1
+  executorMemory: 1g
+  driverMemory: 1g
+
+nightly:
+  schedule: "0 2 * * *"
+  suspend: true
+
+prometheus:
+  image: prom/prometheus:v2.55.1
+grafana:
+  image: grafana/grafana:11.4.0
+  nodePort: 30030

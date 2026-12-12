@@ -1,0 +1,14 @@
+connector.name=iceberg
+iceberg.catalog.type=jdbc
+iceberg.jdbc-catalog.catalog-name=lh
+iceberg.jdbc-catalog.driver-class=org.postgresql.Driver
+iceberg.jdbc-catalog.connection-url=${CATALOG_JDBC_URL}
+iceberg.jdbc-catalog.connection-user=${CATALOG_JDBC_USER}
+iceberg.jdbc-catalog.connection-password=${CATALOG_JDBC_PASSWORD}
+iceberg.jdbc-catalog.default-warehouse-dir=${WAREHOUSE}
+fs.native-s3.enabled=true
+s3.endpoint=${S3_ENDPOINT}
+s3.region=us-east-1
+s3.path-style-access=true
+s3.aws-access-key=${S3_ACCESS_KEY}
+s3.aws-secret-key=${S3_SECRET_KEY}

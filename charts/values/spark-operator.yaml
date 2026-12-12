@@ -1,0 +1,11 @@
+# Spark operator: watch only the lakehouse namespace; the chart in charts/lakehouse brings its own service account.
+spark:
+  jobNamespaces: [lakehouse]
+  serviceAccount:
+    create: false
+  rbac:
+    create: false
+controller:
+  replicas: 1
+webhook:
+  enable: true

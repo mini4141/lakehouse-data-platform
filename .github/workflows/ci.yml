@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  jobs-and-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Spark image
+        run: docker build -t lakehouse-spark:dev -f docker/spark/Dockerfile .
+      - name: pytest (local Spark session, Iceberg compaction)
+        run: |
+          mkdir -p out
+          docker run --rm -v "$PWD/tests:/opt/tests:ro" -v "$PWD/out:/out" lakehouse-spark:dev \
+            python3 -m pytest /opt/tests -q -p no:cacheprovider --junitxml=/out/pytest.xml
+      - uses: azure/setup-helm@v4
+      - name: helm lint
+        run: helm lint charts/lakehouse --set stream.enabled=true
+      - name: Argo lint
+        run: |
+          mkdir -p rendered
+          helm template lakehouse charts/lakehouse -n lakehouse --show-only templates/workflows.yaml > rendered/workflows.yaml
+          docker run --rm -v "$PWD/rendered:/rendered:ro" quay.io/argoproj/argocli:v4.1.7 lint --offline /rendered
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pytest
+          path: out/pytest.xml
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16.6
+        env:
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: reporting
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flyway migrate on an empty database
+        run: |
+          docker run --rm --network host -v "$PWD/db/migrations:/flyway/sql:ro" flyway/flyway:11.1 \
+            -url=jdbc:postgresql://localhost:5432/reporting -user=postgres -password=ci -schemas=reporting migrate
+      - name: PL/pgSQL test
+        run: PGPASSWORD=ci psql -h localhost -U postgres -d reporting -v ON_ERROR_STOP=1 -f db/tests/test_refresh_daily_revenue.sql
+
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra fmt -check
+      - run: terraform -chdir=infra init -backend=false -input=false
+      - run: terraform -chdir=infra validate
