@@ -1,0 +1,31 @@
+== pytest (local Spark session) ==
+....                                                                     [100%]
+--------------------- generated xml file: /out/pytest.xml ----------------------
+4 passed in 46.90s
+== Flyway migrate on an empty database + PL/pgSQL test ==
+INSERT 0 1
+INSERT 0 1
+ ok 1 - one row per staged day
+ ok 2 - staging emptied
+ ok 3 - re-run updates the existing day
+ ok 4 - still one row per day
+
+ 1..4
+
+DO
+ROLLBACK
+DROP DATABASE
+== helm lint ==
+==> Linting charts/lakehouse
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+== Argo workflow templates: server-side dry run ==
+cronworkflow.argoproj.io/nightly-compaction created (server dry run)
+workflowtemplate.argoproj.io/compact created (server dry run)
+workflowtemplate.argoproj.io/load-report created (server dry run)
+workflow.argoproj.io/compact-b6lqz created (server dry run)
+== Trino time travel ==
+current=100000 first_snapshot=5286357599799452179 rows_at_first_snapshot=4999
+ok - time travel returns the earlier, smaller table
+all test layers passed

@@ -1,0 +1,4 @@
+cronworkflow.argoproj.io/nightly-compaction created (server dry run)
+workflowtemplate.argoproj.io/compact created (server dry run)
+workflowtemplate.argoproj.io/load-report created (server dry run)
+workflow.argoproj.io/compact-b6lqz created (server dry run)

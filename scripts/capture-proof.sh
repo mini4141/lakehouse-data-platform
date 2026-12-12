@@ -10,13 +10,13 @@ lag_report() { # kafka end offsets vs what the stream had processed
     echo "Kafka end offsets (topic orders):"
     if [ "${MODE:-local}" = local ]; then "${COMPOSE[@]}" exec -T kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic orders 2>/dev/null; fi
     echo "Last progress of the streaming query (from the driver log):"
-    kubectl -n lakehouse logs stream-orders-driver 2>/dev/null | grep '"final_progress"' | tail -1 | python3 -c '
+    kubectl -n lakehouse logs stream-orders-driver 2>/dev/null | grep '"final_progress"' | tail -1 | python -c '
 import json,sys
 for line in sys.stdin:
     p=json.loads(json.loads(line)["progress"])
     for s in p["sources"]:
         print("  startOffset", s["startOffset"]); print("  endOffset  ", s["endOffset"]); print("  latestOffset", s["latestOffset"])
-        end=sum(sum(v.values()) for v in json.loads(s["endOffset"]).values()); latest=sum(sum(v.values()) for v in json.loads(s["latestOffset"]).values())
+        end=sum(sum(v.values()) for v in s["endOffset"].values()); latest=sum(sum(v.values()) for v in s["latestOffset"].values())
         print("  lag (latest - processed) =", latest-end)
 '
   } | tee "$out"
@@ -25,9 +25,11 @@ for line in sys.stdin:
 case "$PHASE" in
 phase1)
   P=proof/phase1-local; mkdir -p $P/logs $P/screenshots $P/tests
-  scripts/reset-data.sh
-  kubectl -n lakehouse delete workflows --all --ignore-not-found >/dev/null
-  scripts/e2e.sh "$N" 2>&1 | tee $P/logs/e2e-demo.txt
+  if [ -z "${SKIP_DEMO:-}" ]; then  # SKIP_DEMO=1 re-captures everything but the demo run
+    scripts/reset-data.sh
+    kubectl -n lakehouse delete workflows --all --ignore-not-found >/dev/null
+    scripts/e2e.sh "$N" 2>&1 | tee $P/logs/e2e-demo.txt
+  fi
   kubectl -n lakehouse logs stream-orders-driver | grep '^{"ts' | grep -v final_progress > $P/logs/spark-stream.txt
   lag_report $P/logs/kafka-lag.txt
   { trino_q "$(cat trino/queries/02-snapshots.sql)"; scripts/test-trino.sh; } > $P/logs/iceberg-timetravel.txt 2>&1

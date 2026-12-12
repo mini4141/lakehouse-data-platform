@@ -1,0 +1,41 @@
+DROP DATABASE
+NOTICE:  database "reporting_test" does not exist, skipping
+CREATE DATABASE
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.14.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 11.1.1 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://postgres:5432/reporting_test (PostgreSQL 16.6)
+Creating schema "reporting" ...
+Creating Schema History table "reporting"."flyway_schema_history" ...
+Current version of schema "reporting": null
+Migrating schema "reporting" to version "1 - reporting schema"
+WARNING: DB: schema "reporting" already exists, skipping (SQL State: 42P06 - Error Code: 0)
+Migrating schema "reporting" to version "2 - refresh daily revenue"
+Migrating schema "reporting" to version "3 - reporting reader view"
+Successfully applied 3 migrations to schema "reporting", now at version v3 (execution time 00:00.064s)
+BEGIN
+CREATE TABLE
+TRUNCATE TABLE
+INSERT 0 2
+CALL
+psql:<stdin>:10: NOTICE:  refreshed 2 day(s)
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+psql:<stdin>:15: NOTICE:  refreshed 1 day(s)
+CALL
+INSERT 0 1
+INSERT 0 1
+ ok 1 - one row per staged day
+ ok 2 - staging emptied
+ ok 3 - re-run updates the existing day
+ ok 4 - still one row per day
+
+ 1..4
+
+DO
+ROLLBACK
+DROP DATABASE

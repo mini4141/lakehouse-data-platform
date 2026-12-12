@@ -1,0 +1,42 @@
+Iceberg data files of shop.orders after compaction:
+"file_path","file_size_in_bytes"
+"s3://warehouse/shop/orders/data/00000-7-55b477a7-0b63-4b42-8581-70d5a558b904-0-00001.parquet","1060304"
+Warehouse bucket contents (MinIO volume):
+Unable to find image 'busybox:latest' locally
+latest: Pulling from library/busybox
+37bb94b0940b: Pulling fs layer
+37bb94b0940b: Download complete
+46500c34ad0c: Download complete
+37bb94b0940b: Pull complete
+Digest: sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+Status: Downloaded newer image for busybox:latest
+/data/warehouse
+/data/warehouse/shop
+/data/warehouse/shop/order_items
+/data/warehouse/shop/order_items/data
+/data/warehouse/shop/order_items/data/00000-107-a4f2b33a-2bcd-47ba-905e-ae02f7a6476f-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-117-0f624be8-caac-45d8-ab39-f94a60bba33e-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-127-a7841d1b-bcfd-4cdd-b51e-2b51995ebb53-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-137-cbb6e6a1-5394-49f9-9214-53e2f9e52e40-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-147-855bb86c-3cee-4c36-8e6d-1c55b5877a77-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-157-667f94a0-ab9d-4718-a709-ae4f2c607363-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-167-15434bad-f0e9-4967-8f42-e8cd45948f84-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-17-1ad5bbd0-3054-42f6-a08d-d2fc26af94d1-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-177-36e03581-351e-47f7-9dd9-fea0cfaffc78-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-187-b43b4d02-c37f-46f3-93b4-ea4fa5389e4d-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-197-f7a50491-e819-49db-9fd5-9485872b3f5e-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-207-f4d2fd56-f9f9-4e2e-9bd8-d28bbe94e52b-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-238-4b7d3150-7f6c-4aa0-aa73-1c8cdb262ad5-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-27-555e7eca-8e6a-4345-a224-1d0c5850ba49-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-37-f7824be1-cef0-48a6-a2a0-c52cfd60f6e4-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-47-60a7a01a-ce7c-4917-bdcb-891bc60a870a-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-57-0689a85e-6c65-4ded-aa01-0c71e8cb2472-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-67-0c8a4eb2-33d2-4508-abe4-f9d52b4a2142-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-7-4aaa8048-9d4a-402a-8ecc-b3142040a5c0-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-77-2a9837e2-7c6e-4036-86fd-2cdf0228f749-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-87-1623c1b9-9b9e-48ed-95bc-fd18d55a89b5-0-00001.parquet
+/data/warehouse/shop/order_items/data/00000-97-9c2c578f-caf1-4214-9105-96f33cd8807a-0-00001.parquet
+/data/warehouse/shop/order_items/data/00001-108-a4f2b33a-2bcd-47ba-905e-ae02f7a6476f-0-00001.parquet
+/data/warehouse/shop/order_items/data/00001-118-0f624be8-caac-45d8-ab39-f94a60bba33e-0-00001.parquet
+/data/warehouse/shop/order_items/data/00001-128-a7841d1b-bcfd-4cdd-b51e-2b51995ebb53-0-00001.parquet
+/data/warehouse/shop/order_items/data/00001-138-cbb6e6a1-5394-49f9-9214-53e2f9e52e40-0-00001.parquet

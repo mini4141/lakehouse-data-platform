@@ -1,0 +1,18 @@
+WARNING: Storing migrations in 'sql' is not recommended and default scanning of this location may be deprecated in a future release
+A more recent version of Flyway is available. Find out more about Flyway 13.14.0 at https://rd.gt/3rXiSlV
+
+Flyway OSS Edition 11.1.1 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://postgres:5432/reporting (PostgreSQL 16.6)
+Schema version: 3
+
++-----------+---------+------------------------------+--------+---------------------+---------+----------+
+| Category  | Version | Description                  | Type   | Installed On        | State   | Undoable |
++-----------+---------+------------------------------+--------+---------------------+---------+----------+
+|           |         | << Flyway Schema Creation >> | SCHEMA | 2026-12-12 06:29:05 | Success |          |
+| Versioned | 1       | reporting schema             | SQL    | 2026-12-12 06:29:05 | Success | No       |
+| Versioned | 2       | refresh daily revenue        | SQL    | 2026-12-12 06:29:06 | Success | No       |
+| Versioned | 3       | reporting reader view        | SQL    | 2026-12-12 06:29:06 | Success | No       |
++-----------+---------+------------------------------+--------+---------------------+---------+----------+
+

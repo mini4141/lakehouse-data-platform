@@ -1,0 +1,9 @@
+Kafka end offsets (topic orders):
+orders:0:33022
+orders:1:33536
+orders:2:33442
+Last progress of the streaming query (from the driver log):
+  startOffset {'orders': {'2': 33433, '1': 33527, '0': 33013}}
+  endOffset   {'orders': {'2': 33442, '1': 33536, '0': 33022}}
+  latestOffset {'orders': {'2': 33442, '1': 33536, '0': 33022}}
+  lag (latest - processed) = 0

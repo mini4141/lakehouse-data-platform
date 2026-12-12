@@ -19,6 +19,12 @@ with sync_playwright() as p:
     page.goto(url, wait_until=os.environ.get("WAIT_UNTIL", "networkidle"), timeout=60000)
     page.wait_for_timeout(wait_ms)
     page.keyboard.press("Escape")  # closes first-visit dialogs
+    for _ in range(3):  # Argo shows a survey and a release-notes dialog on first visit
+        try:
+            page.locator("text=\u00d7").first.click(timeout=1500)
+            page.wait_for_timeout(500)
+        except Exception:
+            break
     page.wait_for_timeout(1000)
     page.screenshot(path=out, full_page=False)
     browser.close()
